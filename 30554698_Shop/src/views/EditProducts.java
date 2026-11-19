@@ -5,29 +5,58 @@
 package views;
 import models.DBManager;
 import models.Product;
-import javax.swing.DefaultListModel;
+import models.SolarPanel;
+import models.Heatpump;
 import javax.swing.JOptionPane;
-import java.util.ArrayList;
 /**
  *
  * @author 30554698
  */
 public class EditProducts extends javax.swing.JFrame {
-    private ArrayList<Product> allProducts = new ArrayList<>();
-    private ArrayList<Product> displayedProducts = new ArrayList<>();
+    private Product selectedProduct;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EditProducts.class.getName());
 
     /**
      * Creates new form EditProducts
      */
     public EditProducts() {
+    initComponents();
+}
+    
+    public EditProducts(Product product) {
         initComponents();
         
-        DBManager db = new DBManager();
-        allProducts = db.loadProducts();
-        
-        lstCategories.clearSelection();
-        lstProducts.setModel(new DefaultListModel<String>());
+         selectedProduct = product;
+
+    txtProductId.setText(
+        String.valueOf(product.getProductID()));
+
+    txtName.setText(product.getProductName());
+
+    txtPrice.setText(
+        String.valueOf(product.getPrice()));
+
+    txtStockLevel.setText(
+        String.valueOf(product.getStockLevel()));
+
+    if (product instanceof SolarPanel) {
+
+        lblExtra.setText("Wattage Output:");
+
+        SolarPanel solar = (SolarPanel) product;
+
+        txtSize.setText(
+            String.valueOf(solar.getWattageOutput()));
+
+    } else if (product instanceof Heatpump) {
+
+        lblExtra.setText("Efficiency Rating:");
+
+        Heatpump heatpump = (Heatpump) product;
+
+        txtSize.setText(
+            String.valueOf(heatpump.getEfficencyRating()));
+      }
     }
 
     /**
@@ -39,167 +68,236 @@ public class EditProducts extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        lstCategories = new javax.swing.JList<>();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        lstProducts = new javax.swing.JList<>();
-        btnReturnToStaffHome = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        btnEditProduct = new javax.swing.JButton();
-        btnDeleteProduct = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        lblExtra = new javax.swing.JLabel();
+        btnSubmit = new javax.swing.JButton();
+        btnReturnToProductSelect = new javax.swing.JButton();
+        txtProductId = new javax.swing.JTextField();
+        txtName = new javax.swing.JTextField();
+        txtPrice = new javax.swing.JTextField();
+        txtStockLevel = new javax.swing.JTextField();
+        txtSize = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        lstCategories.setModel(new javax.swing.AbstractListModel<String>() {
-            String[] strings = { "Heatpump", "SolarPanel" };
-            public int getSize() { return strings.length; }
-            public String getElementAt(int i) { return strings[i]; }
-        });
-        lstCategories.addListSelectionListener(this::lstCategoriesValueChanged);
-        jScrollPane1.setViewportView(lstCategories);
+        jLabel1.setText("Edit Product Details");
 
-        jScrollPane2.setViewportView(lstProducts);
+        jLabel2.setText("ID:");
 
-        btnReturnToStaffHome.setText("Return to Staff Home");
+        jLabel3.setText("Name:");
 
-        jLabel1.setText("Categories");
+        jLabel4.setText("Price £:");
 
-        jLabel2.setText("Product");
+        jLabel5.setText("Stock Level:");
 
-        jLabel3.setText("Edit Products");
+        lblExtra.setText("Wattage Output:");
 
-        btnEditProduct.setText("Edit Product");
+        btnSubmit.setText("Submit");
+        btnSubmit.addActionListener(this::btnSubmitActionPerformed);
 
-        btnDeleteProduct.setText("Delete Product");
-        btnDeleteProduct.addActionListener(this::btnDeleteProductActionPerformed);
+        btnReturnToProductSelect.setText("Return to Product Select");
+        btnReturnToProductSelect.addActionListener(this::btnReturnToProductSelectActionPerformed);
+
+        txtProductId.setEditable(false);
+
+        txtName.addActionListener(this::txtNameActionPerformed);
+
+        txtSize.addActionListener(this::txtSizeActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(btnSubmit)
+                .addGap(152, 152, 152))
             .addGroup(layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnReturnToStaffHome)
-                        .addGap(73, 73, 73)
-                        .addComponent(jLabel3)
-                        .addContainerGap(84, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(21, 21, 21)
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabel2)
-                        .addGap(103, 103, 103))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(btnEditProduct)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnDeleteProduct))
-                        .addGap(71, 71, 71))))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(btnReturnToProductSelect)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createSequentialGroup()
+                            .addGap(138, 138, 138)
+                            .addComponent(jLabel1))
+                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                            .addGap(40, 40, 40)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(jLabel5)
+                                .addComponent(jLabel4)
+                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(jLabel2)
+                                .addComponent(lblExtra))
+                            .addGap(18, 18, 18)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(txtProductId)
+                                .addComponent(txtName)
+                                .addComponent(txtPrice)
+                                .addComponent(txtStockLevel)
+                                .addComponent(txtSize, javax.swing.GroupLayout.DEFAULT_SIZE, 147, Short.MAX_VALUE)))))
+                .addContainerGap(107, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(23, 23, 23)
+                .addGap(42, 42, 42)
+                .addComponent(jLabel1)
+                .addGap(32, 32, 32)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnReturnToStaffHome)
-                    .addComponent(jLabel3))
-                .addGap(7, 7, 7)
+                    .addComponent(jLabel2)
+                    .addComponent(txtProductId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(jLabel2))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel3)
+                    .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(txtPrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnEditProduct)
-                    .addComponent(btnDeleteProduct))
-                .addContainerGap(32, Short.MAX_VALUE))
+                    .addComponent(jLabel5)
+                    .addComponent(txtStockLevel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblExtra)
+                    .addComponent(txtSize, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(btnSubmit)
+                .addGap(12, 12, 12)
+                .addComponent(btnReturnToProductSelect)
+                .addContainerGap(12, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnDeleteProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteProductActionPerformed
-     int selectedIndex = lstProducts.getSelectedIndex();
+    private void txtNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNameActionPerformed
 
-    if (selectedIndex == -1) {
-        JOptionPane.showMessageDialog(
-                this, "Please select a product to delete.");
+    private void txtSizeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSizeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSizeActionPerformed
+
+    private void btnSubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitActionPerformed
+        
+    if (selectedProduct == null)
+    {
+    JOptionPane.showMessageDialog(this,
+        "Please select a product first.");
+    return;
+    }
+
+    String name = txtName.getText().trim();
+
+    if (name.isEmpty())
+    {
+    JOptionPane.showMessageDialog(this,
+        "Please enter a product name.");
+    return;
+    }
+
+    try
+    {
+    double price = Double.parseDouble
+    (
+        txtPrice.getText().trim());
+
+    int stockLevel = Integer.parseInt(
+        txtStockLevel.getText().trim());
+
+    if (!Double.isFinite(price) ||
+            price < 0 || stockLevel < 0) {
+        JOptionPane.showMessageDialog(this,
+            "Price and stock level cannot be negative.");
         return;
     }
 
-    Product selectedProduct = displayedProducts.get(selectedIndex);
+    Product editedProduct;
 
-    int confirm = JOptionPane.showConfirmDialog(
-            this,
-            "Are you sure you want to delete this product?",
-            "Confirm Delete",
-            JOptionPane.YES_NO_OPTION);
+    if (selectedProduct instanceof SolarPanel) {
 
-    if (confirm != JOptionPane.YES_OPTION) {
+        int wattage = Integer.parseInt(
+            txtSize.getText().trim());
+
+        if (wattage <= 0) {
+            JOptionPane.showMessageDialog(this,
+                "Enter a positive wattage output.");
+            return;
+        }
+
+        editedProduct = new SolarPanel(
+            wattage,
+            selectedProduct.getProductID(),
+            name,
+            price,
+            stockLevel
+        );
+
+    } else if (selectedProduct instanceof Heatpump) {
+
+        double efficiency = Double.parseDouble(
+            txtSize.getText().trim());
+
+        if (!Double.isFinite(efficiency) ||
+                efficiency <= 0) {
+            JOptionPane.showMessageDialog(this,
+                "Enter a positive efficiency rating.");
+            return;
+        }
+
+        editedProduct = new Heatpump(
+            efficiency,
+            selectedProduct.getProductID(),
+            name,
+            price,
+            stockLevel
+        );
+
+    } else {
+        JOptionPane.showMessageDialog(this,
+            "Unknown product type.");
         return;
     }
 
     DBManager db = new DBManager();
 
-    boolean deleted = db.deleteProduct(
-            selectedProduct.getProductID());
+    boolean updated = db.updateProduct(editedProduct);
 
-    if (deleted) {
+    if (updated) {
+        JOptionPane.showMessageDialog(this,
+            "Product Updated Successfully!");
 
-        DefaultListModel<String> productsModel =
-                (DefaultListModel<String>) lstProducts.getModel();
+        ModifyProducts productsForm = new ModifyProducts();
+        productsForm.setVisible(true);
+        this.dispose();
 
-        productsModel.remove(selectedIndex);
-        displayedProducts.remove(selectedIndex);
-        allProducts.remove(selectedProduct);
-
-        JOptionPane.showMessageDialog(
-                this, "Product Deleted Successfully");
-
-    } else {
-
-        JOptionPane.showMessageDialog(
-                this, "Error deleting product");
+    } 
+    else
+    {
+        JOptionPane.showMessageDialog(this,
+            "Error updating product.");
     }
-    }//GEN-LAST:event_btnDeleteProductActionPerformed
 
-    private void lstCategoriesValueChanged(javax.swing.event.ListSelectionEvent evt) {//GEN-FIRST:event_lstCategoriesValueChanged
-        if (evt.getValueIsAdjusting()) 
-        {
-        return;
-        }
+     }
+     catch (NumberFormatException ex)
+     {
+        JOptionPane.showMessageDialog(this,
+        "Please enter valid numbers for price, "
+        + "stock level and " + lblExtra.getText());
+     }
 
-        String selectedCategory = lstCategories.getSelectedValue();
+    }//GEN-LAST:event_btnSubmitActionPerformed
 
-        DefaultListModel<String> productsModel =
-        new DefaultListModel<>();
-
-        displayedProducts.clear();
-
-        if (selectedCategory != null) {
-        for (Product product : allProducts) {
-
-        if (product.getClass().getSimpleName()
-                .equals(selectedCategory)) {
-
-        displayedProducts.add(product);
-        productsModel.addElement(product.toString());
-        }
-    }
-}
-
-lstProducts.setModel(productsModel);
-    }//GEN-LAST:event_lstCategoriesValueChanged
+    private void btnReturnToProductSelectActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReturnToProductSelectActionPerformed
+        ModifyProducts productsForm = new ModifyProducts();
+        productsForm.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnReturnToProductSelectActionPerformed
 
     /**
      * @param args the command line arguments
@@ -227,15 +325,18 @@ lstProducts.setModel(productsModel);
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnDeleteProduct;
-    private javax.swing.JButton btnEditProduct;
-    private javax.swing.JButton btnReturnToStaffHome;
+    private javax.swing.JButton btnReturnToProductSelect;
+    private javax.swing.JButton btnSubmit;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JList<String> lstCategories;
-    private javax.swing.JList<String> lstProducts;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel lblExtra;
+    private javax.swing.JTextField txtName;
+    private javax.swing.JTextField txtPrice;
+    private javax.swing.JTextField txtProductId;
+    private javax.swing.JTextField txtSize;
+    private javax.swing.JTextField txtStockLevel;
     // End of variables declaration//GEN-END:variables
 }

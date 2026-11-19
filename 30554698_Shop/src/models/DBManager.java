@@ -227,6 +227,53 @@ public class DBManager {
         return false;
     }
 }
+    public boolean updateProduct(Product product) {
+
+    String sql;
+
+    if (product instanceof SolarPanel) {
+        sql = "UPDATE Products SET ProductName = ?, "
+                + "Price = ?, StockLevel = ?, "
+                + "WattageOutput = ? WHERE ProductID = ?";
+
+    } else if (product instanceof Heatpump) {
+        sql = "UPDATE Products SET ProductName = ?, "
+                + "Price = ?, StockLevel = ?, "
+                + "EfficiencyRating = ? WHERE ProductID = ?";
+
+    } else {
+        return false;
+    }
+
+    try (Connection conn = DriverManager.getConnection(
+            "jdbc:ucanaccess://Data/ShopDB.accdb");
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+        stmt.setString(1, product.getProductName());
+        stmt.setDouble(2, product.getPrice());
+        stmt.setInt(3, product.getStockLevel());
+
+        if (product instanceof SolarPanel) {
+            SolarPanel solar = (SolarPanel) product;
+            stmt.setInt(4, solar.getWattageOutput());
+
+        } else if (product instanceof Heatpump) {
+            Heatpump heatpump = (Heatpump) product;
+            stmt.setDouble(4, heatpump.getEfficencyRating());
+        }
+
+        stmt.setInt(5, product.getProductID());
+
+        int rowsUpdated = stmt.executeUpdate();
+
+        return rowsUpdated > 0;
+
+    } catch (SQLException ex) {
+        System.out.println(
+                "Error updating product: " + ex.getMessage());
+        return false;
+    }
+}
 }
 
     

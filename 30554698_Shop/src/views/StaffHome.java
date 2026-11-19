@@ -79,7 +79,7 @@ public class StaffHome extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLogOutActionPerformed
 
     private void btnModifyProductsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModifyProductsActionPerformed
-        EditProducts edit = new EditProducts();
+        ModifyProducts edit = new ModifyProducts();
         edit.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnModifyProductsActionPerformed
