@@ -152,12 +152,13 @@ public class Basket extends javax.swing.JFrame {
         boolean saved = db.saveOrder(
         loggedInCustomer.getUsername(), total);
 
-        if (saved) {
-            OrderConfirmation confirmation =
-            new OrderConfirmation(loggedInCustomer);
+        if (saved)
+        {
+         Select_Payment_Method paymentForm =
+        new Select_Payment_Method(loggedInCustomer);
 
-            confirmation.setVisible(true);
-            this.dispose();
+        paymentForm.setVisible(true);
+        this.dispose();
         } 
         else
         {

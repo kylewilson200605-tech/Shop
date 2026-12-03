@@ -10,6 +10,7 @@ package models;
  * @author 30554698
  */
 import java.util.HashMap;
+import java.util.LinkedList;
 
 public class Customer extends User //extends to user to use its attributes
 {
@@ -20,6 +21,7 @@ public class Customer extends User //extends to user to use its attributes
     private String postcode;
     private boolean isregistered;
     private HashMap<Integer, Order> orders;
+    private LinkedList<Integer> cardNumbers;
 
     // Getters
 
@@ -53,6 +55,11 @@ public HashMap<Integer, Order> getOrders()
     return orders;
 }
 
+public LinkedList<Integer> getCardNumbers()
+{
+    return cardNumbers;
+}
+
 // Setters
 
 public void setAddressLine1(String addressLine1)
@@ -84,6 +91,11 @@ public void setOrders(HashMap<Integer, Order> orders)
 {
     this.orders = orders;
 }
+
+public void setCardNumbers(LinkedList<Integer> cardNumbers)
+{
+    this.cardNumbers = cardNumbers;
+}
 //Constructors
     public Customer()
     {
@@ -94,6 +106,7 @@ public void setOrders(HashMap<Integer, Order> orders)
         postcode = "";
         isregistered = false;
         orders = new HashMap<>();
+        cardNumbers = new LinkedList();
     }
 
     public Customer(String addressLine1, String addressLine2, String town, String postcode, String username, String password, String firstName, String lastName)
@@ -104,10 +117,26 @@ public void setOrders(HashMap<Integer, Order> orders)
         this.town = town;
         this.postcode = postcode;
         this.orders = new HashMap<>();
+        cardNumbers = new LinkedList();
     }     
     public String greeting()
     {
         return "Welcome Back, " + getFirstName() + "!"
                 + " We hope you enjoy shopping with us!";
+    }
+    
+    public void addCard(int cardNo)
+    {
+        cardNumbers.addLast(cardNo);
+    }
+    
+    public void removeCard(int nodeNo)
+    {
+        cardNumbers.remove(nodeNo);
+    }
+    
+    public void addFirstCard(int cardNo)
+    {
+        cardNumbers.addFirst(cardNo);
     }
 }

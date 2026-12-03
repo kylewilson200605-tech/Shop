@@ -55,6 +55,7 @@ public class CustomerLogin extends javax.swing.JFrame {
         btnRegister.setText("Register");
 
         btnReturnToMainMenu.setText("Return To Main Menu");
+        btnReturnToMainMenu.addActionListener(this::btnReturnToMainMenuActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -133,6 +134,12 @@ public class CustomerLogin extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Invalid username or password!");
     }
     }//GEN-LAST:event_btnLoginActionPerformed
+
+    private void btnReturnToMainMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReturnToMainMenuActionPerformed
+            MainMenu mainmenu = new MainMenu();
+            mainmenu.setVisible(true);
+            this.dispose();
+    }//GEN-LAST:event_btnReturnToMainMenuActionPerformed
 
     /**
      * @param args the command line arguments
